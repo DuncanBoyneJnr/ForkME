@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		/* Light mode - Blue & Green */
+		--color-bg: #F0F4F8;
+		--color-surface: #FFFFFF;
+		--color-text: #1A2332;
+		--color-muted: #5A6B7D;
+		--color-border: #D6DEE8;
+		--color-accent: #2563EB;
+		--color-accent2: #1D4ED8;
+		--color-success: #059669;
+		--color-info: #0EA5E9;
+		--color-warning: #D97706;
+		--color-error: #DC2626;
+	}
+
+	.dark {
+		--color-bg: #0F1623;
+		--color-surface: #1A2332;
+		--color-text: #E8EDF3;
+		--color-muted: #94A3B8;
+		--color-border: #2A3A4E;
+		--color-accent: #3B82F6;
+		--color-accent2: #2563EB;
+		--color-success: #34D399;
+		--color-info: #38BDF8;
+		--color-warning: #FBBF24;
+		--color-error: #F87171;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		@apply antialiased bg-bg text-text;
+	}
+
+	h1, h2, h3, h4, h5, h6 {
+		@apply font-semibold tracking-tight;
+	}
+
+	a {
+		@apply transition-colors duration-200;
+	}
+}
+
+@layer components {
+	.container-custom {
+		@apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+	}
+
+	.btn-primary {
+		@apply inline-flex items-center justify-center px-6 py-3 bg-accent font-medium rounded-lg hover:bg-accent2 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-bg transition-colors;
+		color: #FFFFFF;
+	}
+
+	.btn-secondary {
+		@apply inline-flex items-center justify-center px-6 py-3 border border-border text-muted font-medium rounded-lg hover:bg-surface focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-bg transition-colors;
+	}
+
+	.card {
+		@apply bg-surface rounded-xl shadow-sm border border-border overflow-hidden hover:shadow-md transition-shadow;
+	}
+
+	.section-title {
+		@apply text-3xl font-bold text-text mb-8;
+	}
+}
+
+@layer utilities {
+	.text-balance {
+		text-wrap: balance;
+	}
+
+	.grid-equal-height > * {
+		height: 100%;
+		min-height: 0;
+	}
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-border);
+	border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-muted);
+}
