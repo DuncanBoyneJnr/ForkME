@@ -1,0 +1,396 @@
+﻿:root {
+  --ink: #101114;
+  --paper: #f6f7f9;
+  --panel: #fbfbfc;
+  --line: #1a1d22;
+  --muted: #666e79;
+  --accent: #f4b33f;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 10% 0%, #ffeec8 0%, #f6f7f9 45%) fixed;
+}
+
+.backdrop::before,
+.backdrop::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  opacity: 0.18;
+}
+
+.backdrop::before {
+  width: 25rem;
+  height: 25rem;
+  background: #f4b33f;
+  top: -9rem;
+  right: -8rem;
+}
+
+.backdrop::after {
+  width: 20rem;
+  height: 20rem;
+  background: #88a8ff;
+  left: -7rem;
+  bottom: -7rem;
+}
+
+.page {
+  width: min(1280px, 92vw);
+  margin: 2rem auto;
+  animation: rise 520ms ease both;
+}
+
+.panel {
+  background: color-mix(in srgb, var(--panel) 95%, white);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.nav-wrap {
+  padding: 1.1rem 1.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-mark {
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff, #e8eaef);
+}
+
+.name {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+}
+
+.sub {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.main-nav {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.main-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.98rem;
+}
+
+.button {
+  text-decoration: none;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  padding: 0.75rem 1.3rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 7rem;
+}
+
+.button.solid {
+  color: #fff;
+  background: #0c0d10;
+}
+
+.button.outline {
+  color: var(--ink);
+  background: transparent;
+}
+
+.hero {
+  margin-top: 1.2rem;
+  padding: clamp(1.4rem, 2.2vw, 2.4rem);
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 2rem;
+}
+
+.hero-copy > p {
+  margin: 0 0 1rem;
+  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.hero-copy .lead {
+  margin-top: 1.4rem;
+  line-height: 1.6;
+  color: #2f3540;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.04rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0.7rem;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.7rem 0 0;
+}
+
+.social a,
+.pill {
+  text-decoration: none;
+  color: var(--muted);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 1.35rem;
+  background: #fff;
+}
+
+.hero-media {
+  border: 2px solid var(--line);
+  border-radius: 26px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #6b7380;
+  min-height: 280px;
+  background: repeating-linear-gradient(-45deg, #fdfdfd 0 18px, #f4f5f8 18px 36px);
+}
+
+.work {
+  margin-top: 2.1rem;
+}
+
+.work h2,
+.split h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.2rem;
+}
+
+.work > p {
+  margin: 0.5rem 0 1rem;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  padding: 1.2rem;
+  animation: rise 0.45s ease both;
+}
+
+.card:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.card:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.thumb {
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  min-height: 110px;
+  display: grid;
+  place-content: center;
+  color: #69717d;
+  margin-bottom: 1rem;
+  background: #f8f9fc;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.card p {
+  color: var(--muted);
+  margin: 0.5rem 0 1rem;
+}
+
+.split {
+  margin-top: 1.3rem;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 1.4rem;
+}
+
+.split p {
+  color: #2f3540;
+  line-height: 1.7;
+}
+
+.now-item {
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  margin: 0.7rem 0 0;
+  color: #4a5564;
+  background: #fff;
+}
+
+footer {
+  padding: 1rem 0.2rem 0;
+  color: #58606e;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1060px) {
+  .nav-wrap {
+    flex-wrap: wrap;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 0.45rem;
+    border-top: 1px dashed #9ca5b2;
+  }
+
+  .hero,
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 740px) {
+  .page {
+    margin-top: 1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy > p {
+    font-size: 1.3rem;
+  }
+
+  .nav-wrap {
+    padding: 1rem;
+  }
+
+  .main-nav {
+    gap: 0.9rem;
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  .button {
+    min-width: 0;
+  }
+}
+
+.howto-page {
+  width: min(980px, 92vw);
+}
+
+.doc-hero,
+.doc-section {
+  padding: clamp(1.2rem, 2vw, 2rem);
+  margin-top: 1rem;
+}
+
+.doc-hero h1 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.doc-hero p {
+  margin: 0.85rem 0 0;
+  color: #2f3540;
+  line-height: 1.65;
+}
+
+.doc-section h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.25rem;
+}
+
+.doc-section h3 {
+  margin: 1.1rem 0 0.5rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.02rem;
+}
+
+.doc-section p,
+.doc-section li {
+  line-height: 1.7;
+  color: #2f3540;
+}
+
+.doc-section ul,
+.doc-section ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.doc-section pre {
+  margin: 0.7rem 0 0;
+  overflow-x: auto;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 0.8rem;
+  background: #0f1115;
+  color: #f2f2f2;
+}
+
+.doc-section code {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.doc-section :not(pre) > code {
+  border: 1px solid #b8c0cc;
+  border-radius: 7px;
+  padding: 0.1rem 0.35rem;
+  background: #f4f6fa;
+  color: #1f2937;
+}

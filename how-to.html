@@ -1,0 +1,162 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How To Personalize This Site</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <main class="page howto-page">
+      <header class="panel nav-wrap">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div>
+            <p class="name">Template Guide</p>
+            <p class="sub">How to make this website your own</p>
+          </div>
+        </div>
+        <a href="index.html" class="button outline">Back to site</a>
+      </header>
+
+      <section class="panel doc-hero">
+        <h1>So You Want to Steal This Website?</h1>
+        <p>
+          Good. Clone it, break it, improve it, make it yours. This page is your complete guide to personalize and publish this template.
+        </p>
+        <p>
+          Repo link placeholder: <code>https://github.com/yourusername/your-repo</code>
+        </p>
+      </section>
+
+      <section class="panel doc-section">
+        <h2>Quick start</h2>
+        <ol>
+          <li>Fork or clone the repo.</li>
+          <li>Run <code>npm install</code> and <code>npm run dev</code> if you are using the framework version.</li>
+          <li>For this static version, open <code>index.html</code> directly and start editing content.</li>
+          <li>Replace placeholders: hero copy, project cards, links, and footer details.</li>
+        </ol>
+      </section>
+
+      <section class="panel doc-section">
+        <h2>Part 1: Make it personal</h2>
+
+        <h3>1. Brand and headline</h3>
+        <ul>
+          <li>Change name and tagline in the top-left brand area.</li>
+          <li>Update your hero one-liner: who you help, what you do, what outcome you create.</li>
+          <li>Keep it specific. Avoid vague "I build products" copy.</li>
+        </ul>
+
+        <h3>2. Work section</h3>
+        <ul>
+          <li>Keep 3 projects if possible. It forces focus.</li>
+          <li>Use this structure: problem -> solution -> impact.</li>
+          <li>Replace thumbnail placeholders with real screenshots.</li>
+          <li>Use skill pills only when they add clarity.</li>
+        </ul>
+
+        <h3>3. About, now, and writing</h3>
+        <ul>
+          <li>Write 2-3 lines in your actual voice.</li>
+          <li>Add a proof point (years, companies, community, talks, awards).</li>
+          <li>Keep the "Now" block fresh (current build, speaking, learning, latest post).</li>
+        </ul>
+
+        <h3>4. Links and contact</h3>
+        <ul>
+          <li>Replace all <code>#</code> links with real URLs.</li>
+          <li>Set your <code>CV</code> button to a PDF URL or dedicated page.</li>
+          <li>Add a contact method: email link or form provider.</li>
+        </ul>
+      </section>
+
+      <section class="panel doc-section">
+        <h2>Part 2: Put it online (GitHub Pages)</h2>
+
+        <h3>1. Buy a domain</h3>
+        <p>
+          Optional, but recommended. Use any provider (names.co.uk, GoDaddy, Cloudflare, etc.). Done is better than perfect.
+        </p>
+
+        <h3>2. Point DNS to GitHub Pages</h3>
+        <p>If you use apex domain (<code>example.com</code>), add A records:</p>
+        <ul>
+          <li><code>185.199.108.153</code></li>
+          <li><code>185.199.109.153</code></li>
+          <li><code>185.199.110.153</code></li>
+          <li><code>185.199.111.153</code></li>
+        </ul>
+        <p>
+          For <code>www.example.com</code>, use a CNAME to <code>yourusername.github.io</code>.
+        </p>
+
+        <h3>3. Push your code</h3>
+        <pre><code>git init
+git add .
+git commit -m "Initial setup"
+git branch -M main
+git remote add origin https://github.com/yourusername/your-repo.git
+git push -u origin main</code></pre>
+
+        <h3>4. Choose deployment mode</h3>
+        <p><strong>Static HTML only:</strong> use <strong>Settings -> Pages -> Deploy from a branch</strong> and pick <code>main</code> / <code>root</code>.</p>
+        <p><strong>Framework build (Astro/SvelteKit/etc.):</strong> use <strong>Settings -> Pages -> GitHub Actions</strong> with a workflow that installs, builds, and deploys.</p>
+
+        <h3>5. Add custom domain in GitHub</h3>
+        <ol>
+          <li>Go to <strong>Settings -> Pages</strong>.</li>
+          <li>Set your custom domain.</li>
+          <li>Enable HTTPS.</li>
+          <li>Wait for DNS propagation (minutes to 24h).</li>
+        </ol>
+      </section>
+
+      <section class="panel doc-section">
+        <h2>Part 3: Optional Supabase setup (for dynamic content)</h2>
+        <p>
+          This static template does not require a database. If you use a dynamic version, Supabase is a clean default.
+        </p>
+
+        <h3>1. Create project and schema</h3>
+        <ol>
+          <li>Create a new project at <code>https://supabase.com</code>.</li>
+          <li>In SQL editor, run your <code>sql/schema.sql</code>.</li>
+          <li>Typical tables: posts, events, talks, videos, books, anime, gaming_achievements.</li>
+        </ol>
+
+        <h3>2. Add environment variables</h3>
+        <pre><code>VITE_SUPABASE_URL=https://your-project-id.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key-here</code></pre>
+        <p>Copy <code>.env.example</code> to <code>.env</code>, then paste your values.</p>
+
+        <h3>3. Add GitHub secrets for CI deploy</h3>
+        <ul>
+          <li><code>VITE_SUPABASE_URL</code></li>
+          <li><code>VITE_SUPABASE_ANON_KEY</code></li>
+        </ul>
+      </section>
+
+      <section class="panel doc-section">
+        <h2>Personalization checklist</h2>
+        <ul>
+          <li>Replace all placeholder text.</li>
+          <li>Add real links and CV.</li>
+          <li>Swap in real screenshots.</li>
+          <li>Proofread headline and project outcomes.</li>
+          <li>Test on mobile and desktop.</li>
+          <li>Deploy and iterate in public.</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>You do not need permission. You need a repo and a push command.</p>
+      </footer>
+    </main>
+  </body>
+</html>
